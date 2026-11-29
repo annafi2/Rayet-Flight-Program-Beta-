@@ -1,6 +1,6 @@
 # 🚀 Rayet SFS Flight Program (Beta)
  
-![Version](https://img.shields.io/badge/version-v1.0.62%20Beta-orange)
+![Version](https://img.shields.io/badge/version-v1.0.65%20Beta-orange)
 ![Game](https://img.shields.io/badge/game-Spaceflight%20Simulator-blue)
 ![Status](https://img.shields.io/badge/status-WIP-red)
  
@@ -181,5 +181,5 @@ Issues and pull requests are welcome.
 3. Commit your changes and open a pull request.
 ## Credits
  
-Made by **Rayet**. Mod ID: `com.arka.sfsflightprogram`
+Made by **Rayet/Ark/Arka**. Mod ID: `com.arka.sfsflightprogram`
  
