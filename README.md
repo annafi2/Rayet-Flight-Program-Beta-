@@ -81,7 +81,7 @@ Flight Program adds an in-flight automation editor to SFS. You stack command blo
 ## Installation
  
 1. Download `SFSFlightProgram.dll` from the [Releases](../../releases) page.
-2. Copy it into your SFS `Mods` folder.
+2. Copy it into your SFS `Mods/SFSFlightProgram` folder.
 3. Launch the game. The **Flight Program** button appears in the flight scene.
 ## Quick Start
  
