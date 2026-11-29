@@ -32,6 +32,8 @@ Flight Program adds an in-flight automation editor to SFS. You stack command blo
 ![overview](assets/auto-land-launchpad.gif)
 ![overview](assets/bellyflop-landing.gif)
 ![overview](assets/make-orbit-boostback.gif)
+![overview](assets/launch!.gif)
+![overview](assets/overview.gif)
 
  
 ## Features
