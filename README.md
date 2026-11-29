@@ -137,7 +137,7 @@ $$v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right), \qquad a = \frac{r_a + r_p}{2
  
 $$\Delta v = \sqrt{\frac{\mu}{r_a}} - \sqrt{\mu\left(\frac{2}{r_a} - \frac{1}{a}\right)}$$
  
-**Rocket equation** (for planning how much Δv a stage has)
+**Rocket equation base on Tsiolkovsky formula** (for planning how much Δv a stage has)
  
 $$\Delta v = I_{sp}\, g_0 \ln\frac{m_0}{m_f}$$
  
