@@ -28,6 +28,11 @@
 ## Overview
  
 Flight Program adds an in-flight automation editor to SFS. You stack command blocks (similar in spirit to Vizzy, but focused on launch and landing sequences), link the program to a **Probe** or **Capsule** on your rocket, and the mod flies the sequence for you. Programs are saved as files, so they can be reused across rockets.
+
+![overview](auto-land-launchpad.gif)
+![overview](bellyflop-landing.gif)
+![overview](make-orbit-boostback.gif)
+
  
 ## Features
  
