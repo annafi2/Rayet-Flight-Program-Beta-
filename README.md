@@ -3,7 +3,7 @@
 ![Version](https://img.shields.io/badge/version-v1.0.62%20Beta-orange)
 ![Status](https://img.shields.io/badge/status-WIP-red)
  
-**Automate your rockets with a visual, block-based flight program.** Built for reusable boosters, Starship-style landings, and Mechazilla catches in Spaceflight Simulator (SFS).
+**Automate your rockets with a visual, block-based flight program.** Built for reusable boosters, Starship-style landings, and Mechazilla catches.
  
 > ⚠️ **Beta / Work in progress.** This mod still has many bugs and is under active development. Please report issues in the [Issues](../../issues) tab.
  
