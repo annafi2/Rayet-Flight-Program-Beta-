@@ -1,7 +1,6 @@
-# 🚀 Rayet SFS Flight Program (Beta)
+# Rayet SFS Flight Program (Beta)
  
 ![Version](https://img.shields.io/badge/version-v1.0.62%20Beta-orange)
-![Game](https://img.shields.io/badge/game-Spaceflight%20Simulator-blue)
 ![Status](https://img.shields.io/badge/status-WIP-red)
  
 **Automate your rockets with a visual, block-based flight program.** Built for reusable boosters, Starship-style landings, and Mechazilla catches in Spaceflight Simulator (SFS).
