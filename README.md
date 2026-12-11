@@ -4,7 +4,7 @@ A Vizzy-style flight computer for [Spaceflight Simulator](https://store.steampow
 
 ![Version](https://img.shields.io/badge/version-v1.0.139%20Beta-orange)
 ![SFS](https://img.shields.io/badge/SFS-1.5.9.8%2B-blue)
-![Platform](https://img.shields.io/badge/platform-PC%20%7C%20Android-lightgrey)
+![Platform](https://img.shields.io/badge/platform-PC-lightgrey)
 ![Loader](https://img.shields.io/badge/loader-SFS%20ModLoader%20%2B%20Harmony-green)
 
 > **Status: Beta.** The mod is a work in progress and has known bugs. Save your game before you test a new program.
