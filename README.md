@@ -2,7 +2,7 @@
 
 A Vizzy-style flight computer for [Spaceflight Simulator](https://store.steampowered.com/app/1718870/Spaceflight_Simulator/). Stack command blocks in the build editor, press launch, and the rocket flies the program: ascent, orbit, boostback, landing, tower catch, interplanetary transfer, and docking.
 
-![Version](https://img.shields.io/badge/version-v1.0.139%20Beta-orange)
+![Version](https://img.shields.io/badge/version-v1.0.140%20Beta-orange)
 ![SFS](https://img.shields.io/badge/SFS-1.5.9.8%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-PC-lightgrey)
 ![Loader](https://img.shields.io/badge/loader-SFS%20ModLoader%20%2B%20Harmony-green)
