@@ -1,0 +1,144 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Configurations>Debug;Release;Release_PC;Release_Android</Configurations>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{356C44D3-581B-4C4E-A218-1CAF5149E270}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SFSFlightProgram</RootNamespace>
+    <AssemblyName>SFSFlightProgram</AssemblyName>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Deterministic>true</Deterministic>
+    <WarningLevel>4</WarningLevel>
+    <SfsManagedDir>C:\Program Files (x86)\Steam\steamapps\common\Spaceflight Simulator\Spaceflight Simulator Game\Spaceflight Simulator_Data\Managed</SfsManagedDir>
+    <AndroidLibsDir>..\libs\Android</AndroidLibsDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;PC_MONO</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE;PC_MONO</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release_PC' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\dist\PC\</OutputPath>
+    <DefineConstants>TRACE;PC_MONO</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release_Android' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\dist\Android\</OutputPath>
+    <DefineConstants>TRACE;SFS_ANDROID</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <!-- Android Official ModLoader Managed Assemblies (used automatically when present in libs\Android\) -->
+  <ItemGroup Condition=" '$(Configuration)' == 'Release_Android' And Exists('$(AndroidLibsDir)\Assembly-CSharp.dll') ">
+    <Reference Include="$(AndroidLibsDir)\*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Shared SFS Managed References (used for PC builds and universal Android ModLoader fallback when libs\Android\*.dll is empty) -->
+  <ItemGroup Condition=" '$(Configuration)' != 'Release_Android' Or !Exists('$(AndroidLibsDir)\Assembly-CSharp.dll') ">
+    <Reference Include="0Harmony">
+      <HintPath>$(SfsManagedDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(SfsManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(SfsManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(SfsManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(SfsManagedDir)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>$(SfsManagedDir)\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(SfsManagedDir)\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(SfsManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(SfsManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(SfsManagedDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Single Shared Native ModLoader.Mod Codebase (Legacy SFSFlightProgram.cs excluded) -->
+  <ItemGroup>
+    <Compile Include="PlatformCompat.cs" />
+    <Compile Include="Class1.cs" />
+    <Compile Include="ProbeLinkManager.cs" />
+    <Compile Include="PartMenuLinkPatch.cs" />
+    <Compile Include="BlueprintLinkPersistencePatch.cs" />
+    <Compile Include="SeparationEventPatch.cs" />
+    <Compile Include="DualFlightTimewarpPatch.cs" />
+    <Compile Include="DualCamWindow.cs" />
+    <Compile Include="RocketTrackingOverlay.cs" />
+    <Compile Include="MultiRocketPhysicsPatch.cs" />
+    <Compile Include="FlightComputerManager.cs" />
+    <Compile Include="FlightComputer.Execution.cs" />
+    <Compile Include="FlightComputer.AutoLandMath.cs" />
+    <Compile Include="FlightComputer.AutoLandBooster.cs" />
+    <Compile Include="FlightComputer.AutoLandStarship.cs" />
+    <Compile Include="MechazillaCatchCoordinator.cs" />
+    <Compile Include="MechazillaCatchClamp.cs" />
+    <Compile Include="FlightComputer.SuperHeavyCatch.cs" />
+    <Compile Include="FlightComputer.StarshipCatch.cs" />
+    <Compile Include="FlightTerminationSystem.cs" />
+    <Compile Include="AutoLandWaypointSystem.cs" />
+    <Compile Include="InterplanetaryMath.cs" />
+    <Compile Include="FlightComputer.Interplanetary.cs" />
+    <Compile Include="RendezvousMath.cs" />
+    <Compile Include="FlightComputer.Rendezvous.cs" />
+    <Compile Include="DockingNavUI.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+
+</Project>
