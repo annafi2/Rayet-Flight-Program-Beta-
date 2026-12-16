@@ -1,0 +1,31 @@
+﻿# Build outputs
+bin/
+obj/
+dist/
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.cache
+
+# Compiled binaries and debug symbols
+*.dll
+*.exe
+*.pdb
+
+# Logs and temporary files
+*.log
+*.tmp
+Player*.log
+full_code_dump.txt
+SFSFlightProgram/SFSFlightProgram.txt
+SFSFlightProgram/yayaya.txt
+
+# OS metadata
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Showcase media
+!*.gif

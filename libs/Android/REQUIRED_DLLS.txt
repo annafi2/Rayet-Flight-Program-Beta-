@@ -1,0 +1,15 @@
+# Official SFS Android ModLoader Assemblies (Optional)
+
+`SFSFlightProgram` targets the **official Spaceflight Simulator ModLoader** (`ModLoader.Mod`, `UnityEngine.Coroutine`, `SFS.UI.ModGUI`) on BOTH PC and Android using one shared single codebase — **no MelonLoader, LemonLoader, or Il2CppInterop required**.
+
+Even without placing Android DLLs here:
+- `.\build-all.ps1` compiles a universal cross-platform `SFSFlightProgram.dll` (`dist\PC\SFSFlightProgram.dll` and `dist\Android\SFSFlightProgram.dll`) with:
+  - Zero hard compile-time references to PC-only types like `SFS.UI.ButtonPC`
+  - Safe per-class Harmony patching via `PlatformCompat.ApplyHarmonyPatchesSafely`
+  - Cross-platform `/` path normalization
+  - Responsive mobile `ModGUI` window scaling and single-finger touch support
+
+Optionally, if you extract the Android SFS game/ModLoader Managed assemblies (e.g. `Assembly-CSharp.dll`, `0Harmony.dll`, `UnityEngine*.dll`), place them directly inside `libs\Android\*.dll` and run `.\build-all.ps1` (or `-Target Android`) to compile `Release_Android` directly against your Android assemblies into `dist\Android\SFSFlightProgram.dll`.
+
+Deploy to Android:
+Copy `dist\Android\SFSFlightProgram.dll` into your SFS Android ModLoader `Mods/` folder.
