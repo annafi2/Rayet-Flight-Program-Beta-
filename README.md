@@ -44,7 +44,6 @@ Bellyflop mode glides the ship belly-down, flips before the burn, and touches do
 - **Part picker.** Click engines or separators on the rocket to build an `Activate Parts` block. White outlines mark the selection.
 - **Save and load.** Programs save as XML files and reload with their part references rebound to the rocket.
 - **Two languages.** Switch between Bahasa Indonesia and English from the editor.
-- **PC and Android.** One codebase builds for both, with a scaled touch layout on mobile.
 
 ## Command blocks
 
@@ -108,13 +107,11 @@ The autopilot moves through phasing setup, transfer window, transfer burn, inter
 - **Flight Termination System.** Destroys a rocket with a chain of tank explosions.
 
 ## Install
+1. Download `SFSFlightProgram.dll` for your platform from `dist/PC/`
+2. Copy the DLL into the `Mods/` folder of the ModLoader.
+3. Start the game and open the build editor. The **Flight Program** window opens in minimized form. Click **Open Vizzy Editor** to expand it.
 
-1. Install the official SFS ModLoader.
-2. Download `SFSFlightProgram.dll` for your platform from `dist/PC/` or `dist/Android/`.
-3. Copy the DLL into the `Mods/` folder of the ModLoader.
-4. Start the game and open the build editor. The **Flight Program** window opens in minimized form. Click **Open Vizzy Editor** to expand it.
-
-Requires SFS **1.5.9.8** or newer. Programs save to `SFSFlightPrograms/` inside the game's persistent data path.
+Requires SFS **1.5.9.8** or newer (1.7 Public Beta still unstable) . Programs save to `SFSFlightPrograms/` inside the game's persistent data path.
 
 ## Build from source
 
@@ -124,7 +121,7 @@ Requirements: .NET SDK, PowerShell, and a local copy of Spaceflight Simulator.
 2. Run the build script from the repository root:
 
 ```powershell
-.\build-all.ps1              # PC and Android
+.\build-all.ps1              # PC
 .\build-all.ps1 -Target PC
 .\build-all.ps1 -Target Android
 ```
